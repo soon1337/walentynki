@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Walentynka</title>
+<style>
+    *
+    {
+        text-align: center;
+    }
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin-top: 50px;
+        background-color: #ff9cd6;
+    }
+
+    img {
+        width: 300px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        margin: 20px 0;
+        color: white;
+    }
+
+    .btns {
+        margin-top: 20px;
+        margin-left: -100px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    #yes {
+        background-color: rgb(81, 247, 81);
+        color: white;
+    }
+
+    #no {
+    position: fixed;
+    transition: left 0.4s ease, top 0.4s ease;
+    background-color: #ff4d4d;
+    color: white;
+}
+
+</style>
+</head>
+<body>
+
+<img src="img.jpg" alt="Zdjęcie">
+
+<h1>Czy zostaniesz moją walentynką? 💖</h1>
+
+<div class="btns">
+    <button id="yes" onclick="goNext()">Tak</button>
+    <button id="no">Nie</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+function placeNoNextToYes() {
+    const rect = yesBtn.getBoundingClientRect();
+    noBtn.style.left = (rect.right + 10) + "px";
+    noBtn.style.top = rect.top + "px";
+}
+
+// czekamy aż strona się narysuje
+window.onload = () => {
+    placeNoNextToYes();
+};
+
+window.onresize = () => {
+    placeNoNextToYes();
+};
+
+noBtn.addEventListener("mouseover", () => {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - btnWidth;
+    const maxY = window.innerHeight - btnHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function goNext() {
+    window.location.href = "tak.html";
+}
+</script>
+
+
+</body>
+</html>
